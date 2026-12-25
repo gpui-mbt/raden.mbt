@@ -12,7 +12,7 @@ jobs:
   setup-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install moon toolchain
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -23,7 +23,7 @@ jobs:
     needs: setup-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install moon
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -36,7 +36,7 @@ jobs:
           mkdir -p ci/jobs
           status=pass; [ "${{ job.status }}" = "success" ] || status=fail
           printf '{"name":"moon_fmt_check","required":true,"status":"%s","duration_ms":0,"command":"moon fmt --check","note":""}\n' "$status" > ci/jobs/moon_fmt_check.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-moon_fmt_check
@@ -46,7 +46,7 @@ jobs:
     needs: setup-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install moon
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -65,7 +65,7 @@ jobs:
           printf '{"name":"moon_check_native","required":true,"status":"%s","duration_ms":0,"command":"moon check --target native","note":""}\n' "$s" > ci/jobs/moon_check_native.json
           s=pass; [ "${{ steps.test.outcome }}" = "success" ] || s=fail
           printf '{"name":"moon_test_native","required":true,"status":"%s","duration_ms":0,"command":"moon test --target native","note":""}\n' "$s" > ci/jobs/moon_test_native.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-moonbit-native
@@ -75,12 +75,12 @@ jobs:
     needs: setup-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install moon
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: moon check --target js
@@ -97,7 +97,7 @@ jobs:
           printf '{"name":"moon_check_js","required":true,"status":"%s","duration_ms":0,"command":"moon check --target js","note":""}\n' "$s" > ci/jobs/moon_check_js.json
           s=pass; [ "${{ steps.test.outcome }}" = "success" ] || s=fail
           printf '{"name":"moon_test_js","required":true,"status":"%s","duration_ms":0,"command":"moon test --target js","note":""}\n' "$s" > ci/jobs/moon_test_js.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-moonbit-js
@@ -107,7 +107,7 @@ jobs:
     needs: setup-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install moon + rust
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -123,12 +123,12 @@ jobs:
           mkdir -p ci/jobs
           s=pass; [ "${{ steps.conf.outcome }}" = "success" ] || s=fail
           printf '{"name":"conformance","required":true,"status":"%s","duration_ms":0,"command":"bash conformance/run_conformance.sh","note":""}\n' "$s" > ci/jobs/conformance.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-conformance
           path: ci/jobs/conformance.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: conformance-reference
@@ -139,7 +139,7 @@ jobs:
     needs: setup-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install moon
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -155,7 +155,7 @@ jobs:
           mkdir -p ci/jobs
           s=pass; [ "${{ steps.run.outcome }}" = "success" ] || s=fail
           printf '{"name":"examples","required":true,"status":"%s","duration_ms":0,"command":"moon build examples/raden-demo && examples/run_examples.sh","note":""}\n' "$s" > ci/jobs/examples.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-examples
@@ -165,7 +165,7 @@ jobs:
     needs: setup-check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install moon
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
@@ -179,7 +179,7 @@ jobs:
           mkdir -p ci/jobs
           s=pass; [ "${{ steps.run.outcome }}" = "success" ] || s=fail
           printf '{"name":"consumer","required":true,"status":"%s","duration_ms":0,"command":"bash scripts/run_consumer_test.sh","note":""}\n' "$s" > ci/jobs/consumer.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-consumer
@@ -188,7 +188,7 @@ jobs:
   artifact:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: inspect artifact
         id: run
         run: bash release/inspect_artifact.sh
@@ -198,7 +198,7 @@ jobs:
           mkdir -p ci/jobs
           s=pass; [ "${{ steps.run.outcome }}" = "success" ] || s=fail
           printf '{"name":"artifact","required":true,"status":"%s","duration_ms":0,"command":"bash release/inspect_artifact.sh","note":""}\n' "$s" > ci/jobs/artifact.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-artifact
@@ -207,7 +207,7 @@ jobs:
   gate-fault-injection:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: run gate fault injection
         id: run
         run: bash scripts/test_gate.sh
@@ -217,7 +217,7 @@ jobs:
           mkdir -p ci/jobs
           s=pass; [ "${{ steps.run.outcome }}" = "success" ] || s=fail
           printf '{"name":"gate_fault_injection","required":true,"status":"%s","duration_ms":0,"command":"bash scripts/test_gate.sh","note":""}\n' "$s" > ci/jobs/gate_fault_injection.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-gate-fault-injection
@@ -227,15 +227,15 @@ jobs:
     needs: [setup-check, conformance]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: install moon
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: conformance-reference
           path: conformance/reference
@@ -253,7 +253,7 @@ jobs:
           mkdir -p ci/jobs
           s=pass; [ "${{ steps.run.outcome }}" = "success" ] || s=fail
           printf '{"name":"browser_e2e","required":false,"status":"%s","duration_ms":0,"command":"bash scripts/run_browser_e2e.sh","note":"optional: Playwright chromium"}\n' "$s" > ci/jobs/browser_e2e.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: job-browser-e2e
@@ -275,8 +275,8 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: job-*
           path: ci/jobs
